@@ -167,11 +167,7 @@ export function AirDisplay({
           </span>
           <h2>{previewAqi === null ? t.airUnavailable : t.practicalPlan}</h2>
           <p>{airGuidance.message}</p>
-          <button
-            className="primary"
-            onClick={onPlanDay}
-            aria-controls="assistant-panel"
-          >
+          <button className="primary" onClick={onPlanDay}>
             {loading ? t.buildingPlan : t.plan}
             <span aria-hidden="true">→</span>
           </button>

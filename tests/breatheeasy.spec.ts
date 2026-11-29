@@ -28,18 +28,26 @@ test("demo mode is labeled and household profile saves", async ({ page }) => {
   const demoSwitch = page.getByRole("switch", { name: "Demo data" });
   await demoSwitch.check();
   await expect(page.getByRole("heading", { name: "New Delhi" })).toBeVisible();
-  await expect(page.getByText(/Showing demo data/)).toBeVisible();
+  await expect(page.locator(".demo-notice")).toBeVisible();
 
-  await page.getByRole("button", { name: "Edit household" }).click();
+  await page
+    .locator("#plan")
+    .getByRole("button", {
+      name: "Edit household",
+    })
+    .click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByRole("button", { name: "Save profile" }).click();
   await expect(dialog).toBeHidden();
   await expect(
-    page.getByRole("button", { name: "Edit household" }),
+    page.locator("#plan").getByRole("button", {
+      name: "Edit household",
+      exact: true,
+    }),
   ).toBeVisible();
 });
 
