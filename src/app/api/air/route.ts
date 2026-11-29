@@ -120,8 +120,8 @@ export async function GET(request: NextRequest) {
       pm10: validated.pm10,
       no2: validated.no2,
       o3: validated.o3,
-      latitude: validated.latitude,
-      longitude: validated.longitude,
+      latitude: lat,
+      longitude: lon,
       city,
       source: validated.source,
       updatedAt: validated.updatedAt,
@@ -138,10 +138,14 @@ export async function GET(request: NextRequest) {
     });
     cache.set(key, body);
     return NextResponse.json(body);
-  } catch {
-    return NextResponse.json(
-      { error: "Air data temporarily unavailable" },
-      { status: 502 },
-    );
-  }
+  } catch (error) {
+  log("error", "Air data request failed", {
+    reason: error instanceof Error ? error.message : "Unknown error",
+  });
+
+  return NextResponse.json(
+    { error: "Air data temporarily unavailable" },
+    { status: 502 },
+  );
+}
 }
