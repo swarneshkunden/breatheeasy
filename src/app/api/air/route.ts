@@ -139,13 +139,13 @@ export async function GET(request: NextRequest) {
     cache.set(key, body);
     return NextResponse.json(body);
   } catch (error) {
-  log("error", "Air data request failed", {
-    reason: error instanceof Error ? error.message : "Unknown error",
-  });
+    log("error", "Air data request failed", {
+      reason: error instanceof Error ? error.message : "Unknown error",
+    });
 
-  return NextResponse.json(
-    { error: "Air data temporarily unavailable" },
-    { status: 502 },
-  );
-}
+    return NextResponse.json(
+      { error: "Air data temporarily unavailable" },
+      { status: 502 },
+    );
+  }
 }
